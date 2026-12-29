@@ -56,7 +56,7 @@ class ReleaseTests(unittest.TestCase):
             digest = hashlib.file_digest(source, "sha256").hexdigest()
         self.assertEqual(archive.with_suffix(archive.suffix + ".sha256").read_text().split()[0], digest)
         with tempfile.TemporaryDirectory() as temporary:
-            destination = Path(temporary)
+            destination = Path(temporary).resolve()
             if archive.suffix == ".zip":
                 with zipfile.ZipFile(archive) as bundle:
                     self.assertTrue(all((destination / p).resolve().is_relative_to(destination) for p in bundle.namelist()))
