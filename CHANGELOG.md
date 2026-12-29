@@ -11,4 +11,4 @@
 
 - Final audit: bounded non-following ignore loading, corrected import resolution and manifest source spans, stricter npm dependency validation, literal-vs-URL path handling, case-insensitive secret exclusions, and verified release packaging with notices.
 
-P002, P004, P005, P006, P008 and P010 are deferred. No release has been published.
+P002, P004, P005, P006, P008 and P010 are deferred. Windows x86_64 ZIP and SHA-256 are published on GitHub Releases. Linux/macOS host binaries and crates.io publication remain deferred.

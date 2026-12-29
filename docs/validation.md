@@ -34,3 +34,5 @@ to a published remote workflow. Minimum OS versions beyond this host remain
 unverified. Public release readiness is gated by `release.md`.
 
 Final audit: see `audit.md`. Five native packaging regression tests also pass; actionlint 1.7.12 accepts the workflow. The archive includes target dependency notices, Rust standard-library notices and build provenance.
+
+Post-audit Windows-first publication: the MSVC CI run https://github.com/REDTY12/untether-cli/actions/runs/52550838290 passed all checks and supplied the published release assets. The Windows-only v0.1.0 release is https://github.com/REDTY12/untether-cli/releases/tag/v0.1.0. Earlier statements about pending MSVC/publication are historical.

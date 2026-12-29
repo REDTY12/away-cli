@@ -6,7 +6,11 @@ Scan local source code for personal paths, import casing mistakes, Windows-incom
 names and dependencies on files outside the project. Choose a target OS independently
 of the computer running the scan. No accounts, telemetry, network calls or code execution.
 
-**Status:** Untether 0.1.0, Windows x86_64 first release. Linux and macOS host binaries are deferred. Target-platform analysis remains available on Windows.
+**Status:** [Untether 0.1.0 is released](https://github.com/REDTY12/untether-cli/releases/tag/v0.1.0) for Windows x86_64. Linux and macOS host binaries are deferred. Target-platform analysis remains available on Windows.
+
+## Windows download
+
+[Download Windows x86_64 ZIP](https://github.com/REDTY12/untether-cli/releases/download/v0.1.0/untether-0.1.0-x86_64-pc-windows-msvc.zip) and verify the adjacent [SHA-256 file](https://github.com/REDTY12/untether-cli/releases/download/v0.1.0/untether-0.1.0-x86_64-pc-windows-msvc.zip.sha256). Extract and run `untether.exe scan .`; Rust and Visual C++ Redistributable are not required. The executable uses static CRT and Windows system DLLs. See [the successful Windows native CI](https://github.com/REDTY12/untether-cli/actions/runs/52550838290).
 
 ## Install from source
 
@@ -20,7 +24,7 @@ untether --version
 Alternatively, `cargo build --release --locked` creates `target/release/untether`
 (`untether.exe` on Windows). Windows MSVC builds need Visual C++ build tools and
 the Windows SDK. See [contributing](CONTRIBUTING.md) for a GNU/LLVM fallback.
-Registry installation and release download URLs will be added after publication.
+Crates.io publication is deferred. Use the Windows download above or install from this checkout.
 
 ## Quick start
 

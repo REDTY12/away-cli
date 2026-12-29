@@ -1,3 +1,5 @@
+> Windows-first release follow-up: B1–B4 are closed for the agreed Windows-only v0.1.0 release. See [publication evidence](release.md#publication-completed). The original broader audit below remains a historical record.
+
 > Maintainer decision after this audit: the product name is Untether and the initial public release is Windows x86_64 only. B1 is resolved; B2 is narrowed to the Windows native job. The original five-platform gate below is historical. See release.md for current status.
 
 # Final MVP audit
