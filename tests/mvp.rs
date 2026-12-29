@@ -1,14 +1,14 @@
+use away::{
+    config::Config,
+    diagnostics::{Severity, Target},
+    scanner::{self, scan},
+};
 use std::{
     fs,
     path::Path,
     process::{Command, Output},
 };
 use tempfile::TempDir;
-use untether::{
-    config::Config,
-    diagnostics::{Severity, Target},
-    scanner::{self, scan},
-};
 
 fn write(root: &Path, path: &str, text: impl AsRef<[u8]>) {
     let path = root.join(path);
@@ -16,13 +16,13 @@ fn write(root: &Path, path: &str, text: impl AsRef<[u8]>) {
     fs::write(path, text).unwrap();
 }
 fn cli(root: &Path, args: &[&str]) -> Output {
-    Command::new(env!("CARGO_BIN_EXE_untether"))
+    Command::new(env!("CARGO_BIN_EXE_away"))
         .current_dir(root)
         .args(args)
         .output()
         .unwrap()
 }
-fn only(root: &Path, rule: &str) -> Vec<untether::diagnostics::Finding> {
+fn only(root: &Path, rule: &str) -> Vec<away::diagnostics::Finding> {
     scan(root, &Config::default())
         .unwrap()
         .findings
@@ -105,7 +105,7 @@ fn malformed_strings_unicode_and_terminal_controls_do_not_panic() {
     assert_eq!(found.len(), 2);
     assert!(found.iter().all(|f| !f.evidence.contains("secret")));
     assert_eq!(
-        untether::diagnostics::safe("a\u{1b}[31m\nb"),
+        away::diagnostics::safe("a\u{1b}[31m\nb"),
         "a\\u{1b}[31m\\nb"
     );
 }
@@ -232,17 +232,13 @@ fn invalid_configuration_never_echoes_a_value() {
     let root = TempDir::new().unwrap();
     write(
         root.path(),
-        "untether.toml",
+        "away.toml",
         "[scan]\nexclude = 'supersecret'\n",
     );
     let out = cli(root.path(), &["scan"]);
     assert_eq!(out.status.code(), Some(2));
     assert!(!String::from_utf8_lossy(&out.stderr).contains("supersecret"));
-    write(
-        root.path(),
-        "untether.toml",
-        "[rules]\nP001 = 'supersecret'\n",
-    );
+    write(root.path(), "away.toml", "[rules]\nP001 = 'supersecret'\n");
     let out = cli(root.path(), &["scan"]);
     assert!(!String::from_utf8_lossy(&out.stderr).contains("supersecret"));
 }
@@ -443,7 +439,7 @@ fn configuration_exclusions_suppression_and_severity() {
     let root = TempDir::new().unwrap();
     write(
         root.path(),
-        "untether.toml",
+        "away.toml",
         "[scan]\nexclude = ['vendor/**']\n[rules]\nP001 = 'error'\n[[suppress]]\nrule = 'P001'\npath = 'intentional.ts'\n",
     );
     for name in ["main.ts", "intentional.ts", "vendor/bad.ts"] {
@@ -468,7 +464,7 @@ fn configuration_rejects_unknown_keys_rules_and_invalid_values() {
         "[scan]\nexclude = ['[']",
         "[[suppress]]\nrule = 'P999'\npath = '**'",
     ] {
-        write(root.path(), "untether.toml", text);
+        write(root.path(), "away.toml", text);
         assert!(Config::load(root.path()).is_err(), "{text}");
         assert_eq!(cli(root.path(), &["scan"]).status.code(), Some(2));
     }
@@ -488,7 +484,7 @@ fn disabling_rules_and_default_exclusion_override() {
     assert_eq!(out.status.code(), Some(1));
     write(
         root.path(),
-        "untether.toml",
+        "away.toml",
         "[scan]\ndefault_excludes = false\n[rules]\nP001 = 'off'\n",
     );
     assert!(
@@ -559,9 +555,9 @@ fn rules_explain_init_version_and_bad_paths() {
     assert_eq!(cli(root.path(), &["--version"]).status.code(), Some(0));
     assert_eq!(cli(root.path(), &["init"]).status.code(), Some(0));
     assert!(Config::load(root.path()).is_ok());
-    let before = fs::read(root.path().join("untether.toml")).unwrap();
+    let before = fs::read(root.path().join("away.toml")).unwrap();
     assert_eq!(cli(root.path(), &["init"]).status.code(), Some(2));
-    assert_eq!(fs::read(root.path().join("untether.toml")).unwrap(), before);
+    assert_eq!(fs::read(root.path().join("away.toml")).unwrap(), before);
     assert_eq!(
         cli(root.path(), &["scan", "missing"]).status.code(),
         Some(2)
@@ -571,7 +567,7 @@ fn rules_explain_init_version_and_bad_paths() {
 fn no_color_and_machine_output_have_no_ansi_escapes() {
     let root = TempDir::new().unwrap();
     write(root.path(), "main.ts", "const p = '/home/alex/path';");
-    let out = Command::new(env!("CARGO_BIN_EXE_untether"))
+    let out = Command::new(env!("CARGO_BIN_EXE_away"))
         .current_dir(root.path())
         .env("NO_COLOR", "1")
         .args(["scan"])
@@ -639,9 +635,9 @@ fn windows_junction_loops_and_external_targets_are_not_followed() {
     write(outside.path(), "bad.ts", "const p = '/home/alex/path';");
     for (name, target) in [("External", outside.path()), ("loop", root.path())] {
         let output = Command::new("powershell.exe")
-            .args(["-NoLogo", "-NoProfile", "-NonInteractive", "-Command", "$ErrorActionPreference = 'Stop'; New-Item -ItemType Junction -Path $env:UNTETHER_TEST_LINK -Target $env:UNTETHER_TEST_TARGET | Out-Null"])
-            .env("UNTETHER_TEST_LINK", root.path().join(name))
-            .env("UNTETHER_TEST_TARGET", target)
+            .args(["-NoLogo", "-NoProfile", "-NonInteractive", "-Command", "$ErrorActionPreference = 'Stop'; New-Item -ItemType Junction -Path $env:AWAY_TEST_LINK -Target $env:AWAY_TEST_TARGET | Out-Null"])
+            .env("AWAY_TEST_LINK", root.path().join(name))
+            .env("AWAY_TEST_TARGET", target)
             .output().unwrap();
         assert!(
             output.status.success(),
@@ -824,7 +820,7 @@ fn audit_filename_sarif_has_no_fictitious_text_region() {
     let mut report = scan(root.path(), &Config::default()).unwrap();
     report.findings[0].rule_id = "P007".into();
     report.findings[0].path = "odd name/NUL".into();
-    let sarif = untether::output::sarif(&report);
+    let sarif = away::output::sarif(&report);
     let physical = &sarif["runs"][0]["results"][0]["locations"][0]["physicalLocation"];
     assert!(physical.get("region").is_none());
     assert_eq!(physical["artifactLocation"]["uri"], "odd%20name/NUL");

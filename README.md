@@ -1,16 +1,16 @@
 # It works on your machine. Only yours.
 
-Untether detects machine-specific assumptions in your code before they become someone else's problem.
+Away detects machine-specific assumptions in your code before they become someone else's problem.
 
 Scan local source code for personal paths, import casing mistakes, Windows-incompatible
 names and dependencies on files outside the project. Choose a target OS independently
 of the computer running the scan. No accounts, telemetry, network calls or code execution.
 
-**Status:** [Untether 0.1.0 is released](https://github.com/REDTY12/untether-cli/releases/tag/v0.1.0) for Windows x86_64. Linux and macOS host binaries are deferred. Target-platform analysis remains available on Windows.
+**Status:** [Away 0.1.1 is released](https://github.com/REDTY12/away-cli/releases/tag/v0.1.1) for Windows x86_64. Linux and macOS host binaries are deferred. Target-platform analysis remains available on Windows.
 
 ## Windows download
 
-[Download Windows x86_64 ZIP](https://github.com/REDTY12/untether-cli/releases/download/v0.1.0/untether-0.1.0-x86_64-pc-windows-msvc.zip) and verify the adjacent [SHA-256 file](https://github.com/REDTY12/untether-cli/releases/download/v0.1.0/untether-0.1.0-x86_64-pc-windows-msvc.zip.sha256). Extract and run `untether.exe scan .`; Rust and Visual C++ Redistributable are not required. The executable uses static CRT and Windows system DLLs. See [the successful Windows native CI](https://github.com/REDTY12/untether-cli/actions/runs/52550838290).
+[Download Windows x86_64 ZIP](https://github.com/REDTY12/away-cli/releases/download/v0.1.1/away-0.1.1-x86_64-pc-windows-msvc.zip) and verify the adjacent [SHA-256 file](https://github.com/REDTY12/away-cli/releases/download/v0.1.1/away-0.1.1-x86_64-pc-windows-msvc.zip.sha256). Extract and run `away.exe scan .`; Rust and Visual C++ Redistributable are not required. The executable uses static CRT and Windows system DLLs. See [the successful Windows native CI](https://github.com/REDTY12/away-cli/actions/runs/52550838290).
 
 ## Install from source
 
@@ -18,34 +18,34 @@ Requires stable Rust and a working native linker. From this checkout:
 
 ```sh
 cargo install --path . --locked
-untether --version
+away --version
 ```
 
-Alternatively, `cargo build --release --locked` creates `target/release/untether`
-(`untether.exe` on Windows). Windows MSVC builds need Visual C++ build tools and
+Alternatively, `cargo build --release --locked` creates `target/release/away`
+(`away.exe` on Windows). Windows MSVC builds need Visual C++ build tools and
 the Windows SDK. See [contributing](CONTRIBUTING.md) for a GNU/LLVM fallback.
 Crates.io publication is deferred. Use the Windows download above or install from this checkout.
 
 ## Quick start
 
 ```sh
-untether scan .
-untether scan ./project --target linux
-untether scan . --target windows --fail-on error
-untether scan . --format json
-untether scan . --format sarif
-untether rules
-untether explain P003
-untether init
+away scan .
+away scan ./project --target linux
+away scan . --target windows --fail-on error
+away scan . --format json
+away scan . --format sarif
+away rules
+away explain P003
+away init
 ```
 
-Running `untether` without a subcommand scans the current directory. Targets are
+Running `away` without a subcommand scans the current directory. Targets are
 `linux`, `windows`, `macos` or `all` (the default). Output is deterministic and paths
 are relative to the selected root. ANSI color is detected automatically; `NO_COLOR`
 or `--color never` disables it. `--quiet` hides summaries, `--verbose` sends scan
 details to stderr. Machine-readable stdout contains only the report.
 
-Real output from `untether scan examples/demo --target all --color never`
+Real output from `away scan examples/demo --target all --color never`
 (excerpt; the [complete transcript](docs/demo.txt) is generated
 from the included fixture):
 
@@ -83,7 +83,7 @@ matrix are not analyzed. Filename checks still apply to discovered entries.
 
 ## Configuration and scan boundaries
 
-Configuration is optional. `untether init` creates `untether.toml` without
+Configuration is optional. `away init` creates `away.toml` without
 overwriting an existing file:
 
 ```toml
@@ -106,7 +106,7 @@ path = "src/platform/windows.ts"
 Rule values are `error`, `warning`, `info` or `off`. Unknown keys, IDs and values
 are rejected. `--target`, `--max-file-size`, repeated `--exclude` and
 `--no-default-excludes` override or extend configuration. Suppression paths use
-glob patterns relative to the scan root. See [the complete example](examples/untether.toml).
+glob patterns relative to the scan root. See [the complete example](examples/away.toml).
 
 Scans honor nested `.gitignore` and `.ignore` even without a Git repository, and
 skip dependency/build directories and `fixtures`/`__fixtures__` by default. Global
@@ -132,7 +132,7 @@ findings. Raise the size limit or explicitly exclude files when appropriate.
 After installing a locally built binary, a CI step is simply:
 
 ```sh
-untether scan . --target all --fail-on error
+away scan . --target all --fail-on error
 ```
 
 The repository's [CI workflow](.github/workflows/ci.yml) builds, tests and packages
@@ -156,3 +156,7 @@ A clean scan means no supported rule found an issue in the analyzed scope.
 Measured performance and reproduction commands are in [benchmarks](docs/performance.md).
 See [contributing](CONTRIBUTING.md), [security](SECURITY.md), [changelog](CHANGELOG.md)
 and the [MIT license](LICENSE).
+
+## Migration from Untether
+
+The product is now Away, the repository/package is `away-cli`, and the binary is `away.exe`. Rename `untether.toml` to `away.toml`. Existing rule IDs, JSON schema and configuration syntax are unchanged. Historical audit records retain the old name to preserve their evidence.

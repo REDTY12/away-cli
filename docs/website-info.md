@@ -1,6 +1,6 @@
 # Accurate product data for the separate website
 
-- Product name: Untether (confirmed by the maintainer).
+- Product name: Away (confirmed by the maintainer).
 - Headline: It works on your machine. Only yours.
 - Description: Detect machine-specific assumptions in your code before they become someone else's problem.
 - Scope: local static CLI; no telemetry, accounts, network calls during scans or execution of analyzed code.
@@ -12,7 +12,7 @@
 - Release host: Windows x86_64. Linux/macOS are future work.
 - Actual demonstration: `docs/demo.txt`, generated from `examples/demo`.
 - Docs: README.md, docs/rules.md, docs/release.md, SECURITY.md.
-- Public Windows release: https://github.com/REDTY12/untether-cli/releases/tag/v0.1.0; direct ZIP: https://github.com/REDTY12/untether-cli/releases/download/v0.1.0/untether-0.1.0-x86_64-pc-windows-msvc.zip.
-- Registry installation command: unavailable; do not display `cargo install untether`.
+- Public Windows release: https://github.com/REDTY12/away-cli/releases/tag/v0.1.0; direct ZIP: https://github.com/REDTY12/away-cli/releases/download/v0.1.0/away-0.1.0-x86_64-pc-windows-msvc.zip.
+- Registry installation command: unavailable; do not display `cargo install away`.
 
 This file supplies content only. No website is built by the CLI project.

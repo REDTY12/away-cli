@@ -25,6 +25,6 @@ to the documented language matrix; a clean scan is not a security or portability
 guarantee.
 
 Report vulnerabilities privately through GitHub:
-https://github.com/REDTY12/untether-cli/security/advisories/new
+https://github.com/REDTY12/away-cli/security/advisories/new
 
 Do not include secrets in public issues. This route uses GitHub private vulnerability reporting, which is enabled as part of release setup. Only 0.1.x on Windows x86_64 is in the current support scope.

@@ -60,7 +60,7 @@ def measure(command):
     return elapsed, peak, report["files_scanned"]
 
 results = {"platform": platform.platform(), "python": platform.python_version(), "cpu": platform.processor(), "runs": args.runs, "cache": "warm; one unmeasured scan per size", "cases": []}
-with tempfile.TemporaryDirectory(prefix="untether-benchmark-") as temporary:
+with tempfile.TemporaryDirectory(prefix="away-benchmark-") as temporary:
     for size in args.sizes:
         root = Path(temporary) / str(size)
         root.mkdir()

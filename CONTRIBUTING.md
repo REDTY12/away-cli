@@ -24,10 +24,10 @@ For schema checks, Python 3.11+ is needed only for development:
 
 ```sh
 python -m pip install jsonschema==4.26.0
-python scripts/validate_reports.py target/release/untether
+python scripts/validate_reports.py target/release/away
 ```
 
-Use `untether.exe` on Windows. The official SARIF schema is vendored in
+Use `away.exe` on Windows. The official SARIF schema is vendored in
 `tests/schemas` for offline validation; see `tests/schemas/README.md` for its source.
 
 Each rule change needs a real failing example, a valid non-problem, edge cases and
@@ -43,7 +43,7 @@ modules. Avoid adding parser frameworks or concurrency without measured benefit.
 Native packaging checks (Python 3.12+; Rust `rust-docs` component supplies standard-library notices):
 
 ```sh
-python scripts/test_release.py --target x86_64-pc-windows-gnu --binary target/release/untether.exe
+python scripts/test_release.py --target x86_64-pc-windows-gnu --binary target/release/away.exe
 ```
 
 Use the actual native target/binary on other hosts. Packaging verifies the executable format, architecture and version, and collects locked non-development dependency license files.

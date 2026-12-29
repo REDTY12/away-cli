@@ -1,4 +1,4 @@
-$ untether scan examples/demo --target all --color never
+$ away scan examples/demo --target all --color never
 
 P009 warning: External local dependency
   package.json:5:15

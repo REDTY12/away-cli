@@ -24,7 +24,7 @@ and findings can change results substantially. No Linux/macOS performance is cla
 Reproduce after building the release executable:
 
 ```sh
-python scripts/benchmark.py target/release/untether.exe --sizes 1000 10000 --runs 5 --output docs/benchmark-results.json
+python scripts/benchmark.py target/release/away.exe --sizes 1000 10000 --runs 5 --output docs/benchmark-results.json
 ```
 
 Use the extensionless binary on Unix. On Unix the harness reports the maximum

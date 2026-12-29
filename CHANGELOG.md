@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.1.1 — Away branding migration
+
+- Product Away; package/repository away-cli; executable away.exe.
+- Rename untether.toml to away.toml. Rule IDs and configuration syntax are unchanged.
+- Updated CLI help, output, SARIF tool name, packaging, notices, documentation and tests.
+- Original v0.1.0 audit and release records are preserved as historical evidence.
+
+
 ## 0.1.0 — Unreleased
 
 - Scan repositories with optional configuration, ignore rules and target selection.

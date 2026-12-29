@@ -36,7 +36,7 @@ pub struct Suppression {
 }
 impl Config {
     pub fn load(root: &Path) -> Result<Self, Box<dyn std::error::Error>> {
-        let path = root.join("untether.toml");
+        let path = root.join("away.toml");
         let config: Self = match crate::filesystem::read_text(&path, 1_048_576) {
             Ok(text) => toml::from_str(&text).map_err(|e| {
                 let position = e.span().map_or(String::new(), |span| {
@@ -45,7 +45,7 @@ impl Config {
                     format!(" near line {line}")
                 });
                 format!(
-                    "invalid untether.toml{position}: unknown key, invalid value or malformed TOML; see examples/untether.toml"
+                    "invalid away.toml{position}: unknown key, invalid value or malformed TOML; see examples/away.toml"
                 )
             })?,
             Err(e) if e.kind() == std::io::ErrorKind::NotFound => Self::default(),

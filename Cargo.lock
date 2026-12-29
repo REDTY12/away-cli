@@ -62,6 +62,20 @@ dependencies = [
 ]
 
 [[package]]
+name = "away-cli"
+version = "0.1.1"
+dependencies = [
+ "anstream",
+ "clap",
+ "globset",
+ "ignore",
+ "serde",
+ "serde_json",
+ "tempfile",
+ "toml",
+]
+
+[[package]]
 name = "bitflags"
 version = "2.13.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -475,20 +489,6 @@ name = "unicode-ident"
 version = "1.0.27"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "a2c754d6c33795a1c324727428e5a7dedb5b06195f9890bdbcba760d3e246563"
-
-[[package]]
-name = "untether"
-version = "0.1.0"
-dependencies = [
- "anstream",
- "clap",
- "globset",
- "ignore",
- "serde",
- "serde_json",
- "tempfile",
- "toml",
-]
 
 [[package]]
 name = "utf8parse"

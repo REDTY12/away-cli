@@ -50,12 +50,12 @@ try:
     actual_version = subprocess.check_output([str(args.binary.resolve()), "--version"], text=True, timeout=15).strip()
 except (OSError, subprocess.SubprocessError) as error:
     parser.error(f"cannot smoke-test native binary: {error}")
-if actual_version != f"untether {version}":
+if actual_version != f"away {version}":
     parser.error("binary version differs from Cargo.toml; rebuild before packaging")
 destination = root / "target" / "release-artifacts"
 destination.mkdir(parents=True, exist_ok=True)
-stem = f"untether-{version}-{args.target}"
-files = [(args.binary, "untether.exe" if "windows" in args.target else "untether")]
+stem = f"away-{version}-{args.target}"
+files = [(args.binary, "away.exe" if "windows" in args.target else "away")]
 files.extend((root / name, name) for name in ("README.md", "LICENSE", "CHANGELOG.md"))
 files.extend((root / name, name) for name in ("SECURITY.md", "CONTRIBUTING.md"))
 files.extend((path, f"licenses/{path.name}") for path in collect(root, args.target, destination / "notices"))

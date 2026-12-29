@@ -1,18 +1,18 @@
+use away::{
+    config::Config,
+    diagnostics::{Severity, Target, safe},
+    output,
+    scanner::{self, RULES},
+};
 use clap::{Parser, Subcommand, ValueEnum};
 use std::{
     io::{self, IsTerminal, Write},
     path::PathBuf,
     process::ExitCode,
 };
-use untether::{
-    config::Config,
-    diagnostics::{Severity, Target, safe},
-    output,
-    scanner::{self, RULES},
-};
 
 #[derive(Parser)]
-#[command(version, about = "Find machine-specific assumptions in source code", long_about = None)]
+#[command(name = "away", version, about = "Find machine-specific assumptions in source code", long_about = None)]
 struct Cli {
     #[command(subcommand)]
     command: Option<Command>,
@@ -83,7 +83,7 @@ fn main() -> ExitCode {
             ExitCode::SUCCESS
         }
         Err(e) => {
-            eprintln!("untether: {}", safe(&e.to_string()));
+            eprintln!("away: {}", safe(&e.to_string()));
             ExitCode::from(2)
         }
     }
@@ -135,12 +135,12 @@ fn run(cli: Cli) -> Result<u8, Box<dyn std::error::Error>> {
             )?;
         }
         Command::Init { path } => {
-            let path = path.join("untether.toml");
+            let path = path.join("away.toml");
             let mut file = std::fs::OpenOptions::new()
                 .write(true)
                 .create_new(true)
                 .open(&path)?;
-            file.write_all(include_bytes!("../examples/untether.toml"))?;
+            file.write_all(include_bytes!("../examples/away.toml"))?;
             if !cli.quiet {
                 writeln!(out, "Created {}", safe(&path.to_string_lossy()))?;
             }
@@ -186,7 +186,7 @@ fn run(cli: Cli) -> Result<u8, Box<dyn std::error::Error>> {
                 }
             }
             for error in &report.errors {
-                eprintln!("untether: {}", safe(error));
+                eprintln!("away: {}", safe(error));
             }
             if cli.verbose {
                 eprintln!(
