@@ -1,22 +1,15 @@
 # Changelog
 
-## 0.1.1 — Away branding migration
+## 0.1.1 — Unreleased source candidate
 
 - Product Away; package/repository away-cli; executable away.exe.
-- Rename untether.toml to away.toml. Rule IDs and configuration syntax are unchanged.
-- Updated CLI help, output, SARIF tool name, packaging, notices, documentation and tests.
-- Original v0.1.0 audit and release records are preserved as historical evidence.
+- Configuration name away.toml. Rule IDs, configuration syntax, JSON schema and scan commands remain unchanged.
+- Prepare GitHub Actions, pre-commit hooks, issue templates and explicit-tag draft release automation.
+- Correct release documentation: no v0.1.1 tag or binary is published yet.
 
+## 0.1.0 — Published legacy Windows release
 
-## 0.1.0 — Unreleased
-
-- Scan repositories with optional configuration, ignore rules and target selection.
-- Detect personal absolute paths (P001), relative import casing mismatches (P003),
-  incompatible filenames (P007) and external local dependencies (P009).
-- Report human-readable diagnostics, versioned JSON and SARIF 2.1.0.
-- Provide configurable severity, scoped suppressions and CI exit codes.
-- Add fixtures, integration tests, schema validation, benchmark and packaging scripts.
-
-- Final audit: bounded non-following ignore loading, corrected import resolution and manifest source spans, stricter npm dependency validation, literal-vs-URL path handling, case-insensitive secret exclusions, and verified release packaging with notices.
-
-P002, P004, P005, P006, P008 and P010 are deferred. Windows x86_64 ZIP and SHA-256 are published on GitHub Releases. Linux/macOS host binaries and crates.io publication remain deferred.
+- Original Untether MVP: P001, P003, P007 and P009; configuration, JSON/SARIF, ignore rules and CI exit codes.
+- Published ZIP was subsequently renamed to Away-0.1.0-x86_64-pc-windows-msvc.zip, but still contains untether.exe and uses untether.toml.
+- The checksum digest matches; its embedded filename still uses the original untether archive name.
+- Linux/macOS host binaries and crates.io publication remain deferred.

@@ -1,0 +1,11 @@
+# Copy to .pre-commit-config.yaml after installing away from source.
+# No unpublished remote tag or hook release is required.
+repos:
+  - repo: local
+    hooks:
+      - id: away
+        name: Away portability scan
+        entry: away scan . --target all --fail-on error
+        language: system
+        pass_filenames: false
+        always_run: true

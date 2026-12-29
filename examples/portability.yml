@@ -1,0 +1,37 @@
+# Copy to .github/workflows/portability.yml in a consumer project.
+name: Portability
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  portability:
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Fetch verified Away source outside the scanned project
+        shell: pwsh
+        env:
+          AWAY_SOURCE_REF: 8f4042eecc7444f596a4b4ed9530aa1f19db7ab4
+        run: |
+          $source = Join-Path $env:RUNNER_TEMP 'away-source'
+          git clone https://github.com/REDTY12/away-cli.git $source
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          git -C $source checkout --detach $env:AWAY_SOURCE_REF
+          exit $LASTEXITCODE
+      - name: Install source candidate (no crates.io package)
+        working-directory: ${{ runner.temp }}/away-source
+        run: cargo install --path . --locked
+      - name: Check portability
+        run: away scan . --target all --fail-on error
+      - name: Save SARIF even when findings fail the check
+        if: always()
+        shell: pwsh
+        run: |
+          away scan . --format sarif --target all | Out-File -LiteralPath away.sarif -Encoding utf8
+          exit $LASTEXITCODE
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: portability-sarif
+          path: away.sarif
+          if-no-files-found: warn

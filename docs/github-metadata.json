@@ -1,0 +1,18 @@
+{
+  "description": "Find machine-specific paths, import casing mistakes and local dependencies before sharing code. Windows-first Rust CLI.",
+  "homepage": "https://away-redty12.pages.dev/",
+  "topics": [
+    "away",
+    "portability",
+    "cross-platform",
+    "rust",
+    "cli",
+    "static-analysis",
+    "linter",
+    "github-actions",
+    "windows",
+    "pre-commit"
+  ],
+  "visibility": "public",
+  "discussions": "leave disabled until a maintainer commits to support"
+}

@@ -1,0 +1,2 @@
+# Optional development-only validation of the prepared pre-commit integrations.
+pre-commit==4.7.0

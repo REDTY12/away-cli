@@ -1,53 +1,33 @@
-# It works on your machine. Only yours.
+# Find bugs that Windows-only development leaves behind.
 
-Away detects machine-specific assumptions in your code before they become someone else's problem.
+**Away** scans source and configuration for machine-specific assumptions before someone else clones your project. It runs locally, without executing your code or uploading it.
 
-Scan local source code for personal paths, import casing mistakes, Windows-incompatible
-names and dependencies on files outside the project. Choose a target OS independently
-of the computer running the scan. No accounts, telemetry, network calls or code execution.
+- A personal path such as `C:\Users\alex\Desktop\project` (P001).
+- `import './Utils'` when the real file is `utils.ts` (P003).
+- A dependency such as `file:../private-package` outside the repository (P009).
 
-**Status:** [Away 0.1.1 is released](https://github.com/REDTY12/away-cli/releases/tag/v0.1.1) for Windows x86_64. Linux and macOS host binaries are deferred. Target-platform analysis remains available on Windows.
+**Host:** Windows x86_64. Linux/macOS **host binaries are deferred**; `--target linux|windows|macos|all` selects analysis assumptions. **No crates.io publication.**
 
-## Windows download
+## Start in 30 seconds
 
-[Download Windows x86_64 ZIP](https://github.com/REDTY12/away-cli/releases/download/v0.1.1/away-0.1.1-x86_64-pc-windows-msvc.zip) and verify the adjacent [SHA-256 file](https://github.com/REDTY12/away-cli/releases/download/v0.1.1/away-0.1.1-x86_64-pc-windows-msvc.zip.sha256). Extract and run `away.exe scan .`; Rust and Visual C++ Redistributable are not required. The executable uses static CRT and Windows system DLLs. See [the successful Windows native CI](https://github.com/REDTY12/away-cli/actions/runs/52550838290).
+From this source checkout, with stable Rust, Visual C++ build tools and Windows SDK:
 
-## Install from source
-
-Requires stable Rust and a working native linker. From this checkout:
-
-```sh
+```powershell
 cargo install --path . --locked
-away --version
+away scan . --target all --fail-on error
 ```
 
-Alternatively, `cargo build --release --locked` creates `target/release/away`
-(`away.exe` on Windows). Windows MSVC builds need Visual C++ build tools and
-the Windows SDK. See [contributing](CONTRIBUTING.md) for a GNU/LLVM fallback.
-Crates.io publication is deferred. Use the Windows download above or install from this checkout.
+This builds the **0.1.1 source candidate**, which installs `away.exe` and uses `away.toml`. It is not a published binary release yet. `away rules`, `away explain P003` and `away init` provide rule help and optional configuration.
 
-## Quick start
+### Prefer a prebuilt binary?
 
-```sh
-away scan .
-away scan ./project --target linux
-away scan . --target windows --fail-on error
-away scan . --format json
-away scan . --format sarif
-away rules
-away explain P003
-away init
-```
+The only published release is [v0.1.0](https://github.com/REDTY12/away-cli/releases/tag/v0.1.0): [Windows ZIP](https://github.com/REDTY12/away-cli/releases/download/v0.1.0/Away-0.1.0-x86_64-pc-windows-msvc.zip) · [SHA-256](https://github.com/REDTY12/away-cli/releases/download/v0.1.0/Away-0.1.0-x86_64-pc-windows-msvc.zip.sha256).
 
-Running `away` without a subcommand scans the current directory. Targets are
-`linux`, `windows`, `macos` or `all` (the default). Output is deterministic and paths
-are relative to the selected root. ANSI color is detected automatically; `NO_COLOR`
-or `--color never` disables it. `--quiet` hides summaries, `--verbose` sends scan
-details to stderr. Machine-readable stdout contains only the report.
+**Legacy naming:** despite the renamed download, that ZIP contains `untether.exe`, reports `untether 0.1.0` and uses `untether.toml`. Extract it and run `untether.exe scan .`. Its SHA file still names the original lowercase archive; compare the hash rather than blindly passing that filename to a checksum tool. There is currently **no published `away.exe` ZIP**. See [verified release state](docs/release.md) before installing.
 
-Real output from `away scan examples/demo --target all --color never`
-(excerpt; the [complete transcript](docs/demo.txt) is generated
-from the included fixture):
+## A real scan
+
+`away scan examples/demo --target all --color never` produces three findings and exits 1. Excerpt ([full transcript](docs/demo.txt)):
 
 ```text
 P003 error: Import filename casing mismatch
@@ -62,6 +42,41 @@ P001 warning: Machine-specific absolute path
 
 3 files scanned; 3 potential portability issues.
 ```
+
+Path/dependency values are redacted; the demo contains fabricated paths, not secrets. A clean scan covers only the supported rules and analyzed files.
+
+## GitHub Actions
+
+Windows runners need Rust and the native build tools. From an Away checkout:
+
+```yaml
+steps:
+  - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+  - run: cargo install --path . --locked
+  - run: away scan . --target all --fail-on error
+  - if: always()
+    run: away scan . --format sarif --target all
+```
+
+In Away's own checkout, the intentional demo can make the scan exit 1; this is expected. For **your own project**, copy the complete [consumer workflow](examples/portability.yml): it fetches pinned Away source outside the scanned tree, installs it, scans your checkout and saves SARIF. No nonexistent registry package or release tag is needed. The composite [Action](action.yml) is prepared locally and **not released**; see [integrations](docs/integrations.md).
+
+## pre-commit
+
+After installing `away` and [pre-commit](https://pre-commit.com/), copy [this configuration](examples/pre-commit-config.yaml) to `.pre-commit-config.yaml`:
+
+```yaml
+repos:
+  - repo: local
+    hooks:
+      - id: away
+        name: Away portability scan
+        entry: away scan . --target all --fail-on error
+        language: system
+        pass_filenames: false
+        always_run: true
+```
+
+Run `pre-commit install`, then `pre-commit run away --all-files`. The hook scans the whole project so casing and dependency checks have full context. A Rust-backed [remote hook definition](.pre-commit-hooks.yaml) is prepared, but do not reference it via an unpublished tag.
 
 ## Implemented rules and languages
 
@@ -137,7 +152,7 @@ away scan . --target all --fail-on error
 
 The repository's [CI workflow](.github/workflows/ci.yml) builds, tests and packages
 on Windows x86_64. It uploads archives and SHA-256 checksums on manual
-runs and never publishes a release. JSON uses [schema version 1.0](tests/schemas/report-v1.schema.json);
+runs. Publication is a separate manual, explicit-tag workflow that creates a draft for review. JSON uses [schema version 1.0](tests/schemas/report-v1.schema.json);
 SARIF 2.1.0 is validated against the official OASIS schema. See
 [development checks](CONTRIBUTING.md) for schema validation commands.
 
@@ -157,6 +172,6 @@ Measured performance and reproduction commands are in [benchmarks](docs/performa
 See [contributing](CONTRIBUTING.md), [security](SECURITY.md), [changelog](CHANGELOG.md)
 and the [MIT license](LICENSE).
 
-## Migration from Untether
+## Migration from Untether (source candidate)
 
 The product is now Away, the repository/package is `away-cli`, and the binary is `away.exe`. Rename `untether.toml` to `away.toml`. Existing rule IDs, JSON schema and configuration syntax are unchanged. Historical audit records retain the old name to preserve their evidence.

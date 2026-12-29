@@ -10,6 +10,7 @@ import tarfile
 import tempfile
 import unittest
 import zipfile
+from verify_archive import verify
 
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("--binary", type=Path, required=True)
@@ -52,6 +53,9 @@ class ReleaseTests(unittest.TestCase):
         result = package(args.target, binary)
         self.assertEqual(result.returncode, 0, result.stderr)
         archive = Path(result.stdout.strip())
+        import tomllib
+        version = tomllib.loads((root / "Cargo.toml").read_text(encoding="utf-8"))["package"]["version"]
+        verify(archive, version, args.target)
         with archive.open("rb") as source:
             digest = hashlib.file_digest(source, "sha256").hexdigest()
         self.assertEqual(archive.with_suffix(archive.suffix + ".sha256").read_text().split()[0], digest)
@@ -77,6 +81,19 @@ class ReleaseTests(unittest.TestCase):
             scan = subprocess.run([str(executable), "scan", str(root / "examples/demo"), "--format", "json"], capture_output=True)
             self.assertEqual(scan.returncode, 1)
             self.assertEqual(len(json.loads(scan.stdout)["findings"]), 3)
+
+    def test_rejects_bad_checksum_filename(self):
+        result = package(args.target, binary)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        with tempfile.TemporaryDirectory() as temporary:
+            archive = Path(result.stdout.strip())
+            copy = Path(temporary) / archive.name
+            shutil.copyfile(archive, copy)
+            copy.with_suffix('.zip.sha256').write_text('0' * 64 + '  incorrect.zip\n')
+            import tomllib
+            version = tomllib.loads((root / 'Cargo.toml').read_text(encoding='utf-8'))['package']['version']
+            with self.assertRaises(ValueError):
+                verify(copy, version, args.target)
 
 
 unittest.main(argv=[os.sys.argv[0]], verbosity=2)

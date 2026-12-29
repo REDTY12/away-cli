@@ -1,0 +1,33 @@
+name: Bug report
+description: Report a false positive, missed finding, crash or installation problem.
+body:
+  - type: markdown
+    attributes:
+      value: Do not include secrets or private source. Report vulnerabilities through the Security tab.
+  - type: input
+    id: version
+    attributes:
+      label: Version and installation method
+      description: Paste away --version (or untether --version for the legacy v0.1.0 binary).
+    validations:
+      required: true
+  - type: input
+    id: platform
+    attributes:
+      label: Windows version and architecture
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Minimal reproduction
+      description: Include the exact command, selected target, sanitized input and relevant config.
+    validations:
+      required: true
+  - type: textarea
+    id: behavior
+    attributes:
+      label: Expected and actual behavior
+      description: Include rule ID and sanitized stdout/stderr when applicable.
+    validations:
+      required: true

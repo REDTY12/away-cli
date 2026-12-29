@@ -1,0 +1,7 @@
+- id: away
+  name: Away portability scan
+  description: Scan the complete project for portability errors (Windows host, Rust toolchain required).
+  entry: away scan . --target all --fail-on error
+  language: rust
+  pass_filenames: false
+  always_run: true

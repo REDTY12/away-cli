@@ -1,0 +1,13 @@
+{
+  "release": "https://github.com/REDTY12/away-cli/releases/tag/v0.1.0",
+  "asset": "Away-0.1.0-x86_64-pc-windows-msvc.zip",
+  "bytes": 1265546,
+  "sha256": "0b91201654d6e9f4cc95f0b70252ed4d66a2e7fa3052d0a26a57ced3ed36ac49",
+  "checksum_file": "0b91201654d6e9f4cc95f0b70252ed4d66a2e7fa3052d0a26a57ced3ed36ac49  untether-0.1.0-x86_64-pc-windows-msvc.zip\n",
+  "binary": "untether.exe",
+  "version": "untether 0.1.0",
+  "version_exit": 0,
+  "demo_exit": 1,
+  "demo_stdout": "P009 warning: External local dependency\n  package.json:5:15\n  Dependency resolves to an absolute path or outside the project (value redacted).\n  Fix: Use a registry dependency, a pinned Git source, or a relative path inside the workspace; scan the monorepo root when appropriate.\n\nP003 error: Import filename casing mismatch\n  src/main.ts:1:23\n  Import casing differs from src/utils.ts\n  Fix: Match the spelling and casing of every directory and filename in the import.\n\nP001 warning: Machine-specific absolute path\n  src/main.ts:2:23\n  Machine-specific absolute path literal (value redacted).\n  Fix: Resolve paths relative to the project, or accept a configurable data directory.\n\n3 files scanned; 3 potential portability issues.\nSkipped: {\"unsupported\": 1}\n",
+  "demo_stderr": ""
+}

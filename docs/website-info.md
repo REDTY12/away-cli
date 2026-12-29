@@ -1,18 +1,12 @@
-# Accurate product data for the separate website
+# Verified website facts
 
-- Product name: Away (confirmed by the maintainer).
-- Headline: It works on your machine. Only yours.
-- Description: Detect machine-specific assumptions in your code before they become someone else's problem.
-- Scope: local static CLI; no telemetry, accounts, network calls during scans or execution of analyzed code.
-- Implemented rules: P001 personal absolute paths, P003 JS/TS import casing,
-  P007 incompatible names/collisions, P009 external local dependencies.
-- Verified source build: `cargo build --release --locked`; local install:
-  `cargo install --path . --locked` from the checkout with a working native toolchain.
-- Published Windows binary: MSVC x86_64 with static CRT. Linux/macOS host binaries are deferred.
-- Release host: Windows x86_64. Linux/macOS are future work.
-- Actual demonstration: `docs/demo.txt`, generated from `examples/demo`.
-- Docs: README.md, docs/rules.md, docs/release.md, SECURITY.md.
-- Public Windows release: https://github.com/REDTY12/away-cli/releases/tag/v0.1.0; direct ZIP: https://github.com/REDTY12/away-cli/releases/download/v0.1.0/away-0.1.0-x86_64-pc-windows-msvc.zip.
-- Registry installation command: unavailable; do not display `cargo install away`.
-
-This file supplies content only. No website is built by the CLI project.
+- Product: Away; package/repository: away-cli; source candidate command: away.
+- Public repository: https://github.com/REDTY12/away-cli.
+- Website responds HTTP 200: https://away-redty12.pages.dev/ (content/release claims need separate website review; no website edits in this task).
+- Only public release: v0.1.0. ZIP and SHA links are in docs/release.md; preserve the uppercase `Away` in the published asset name.
+- That legacy ZIP contains untether.exe and reports untether 0.1.0; it uses untether.toml. Do not advertise a downloadable away.exe yet.
+- Source builds away.exe 0.1.1; install from a checkout with cargo install --path . --locked. No crates.io publication.
+- Windows x86_64 host only. Linux/macOS host binaries are deferred. Analysis targets remain selectable on Windows.
+- Rules: P001, P003, P007, P009. Supported input and limitations: docs/rules.md.
+- Demo: examples/demo and docs/demo.txt. No fake screenshots, benchmarks or universal language claims.
+- v0.1.1 binary/download URLs must be added only after actual publication and verification.

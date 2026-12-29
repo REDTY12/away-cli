@@ -1,0 +1,49 @@
+name: Away portability scan
+description: Build the checked-out Away source and scan on Windows. Unreleased integration; requires Rust.
+inputs:
+  path:
+    description: Project directory to scan
+    default: .
+  target:
+    description: Analysis target (all, linux, windows, macos)
+    default: all
+  fail-on:
+    description: Failure threshold (error, warning, info)
+    default: error
+  format:
+    description: Report format (human, json, sarif)
+    default: human
+  report:
+    description: Optional output file. Parent directory must exist.
+    default: ''
+runs:
+  using: composite
+  steps:
+    - name: Require Windows
+      shell: pwsh
+      run: |
+        if ($env:RUNNER_OS -ne 'Windows') { throw 'Away host support is Windows x86_64 only' }
+    - name: Build Away from action source
+      shell: pwsh
+      env:
+        AWAY_SOURCE: ${{ github.action_path }}
+      run: |
+        $install = Join-Path $env:RUNNER_TEMP 'away-action'
+        cargo install --path $env:AWAY_SOURCE --locked --root $install
+        if ($LASTEXITCODE) { exit $LASTEXITCODE }
+        Add-Content -LiteralPath $env:GITHUB_PATH -Value (Join-Path $install 'bin')
+    - name: Scan project
+      shell: pwsh
+      env:
+        AWAY_PATH: ${{ inputs.path }}
+        AWAY_TARGET: ${{ inputs.target }}
+        AWAY_FAIL_ON: ${{ inputs.fail-on }}
+        AWAY_FORMAT: ${{ inputs.format }}
+        AWAY_REPORT: ${{ inputs.report }}
+      run: |
+        if ($env:AWAY_REPORT) {
+          away scan $env:AWAY_PATH --target $env:AWAY_TARGET --fail-on $env:AWAY_FAIL_ON --format $env:AWAY_FORMAT | Out-File -LiteralPath $env:AWAY_REPORT -Encoding utf8
+        } else {
+          away scan $env:AWAY_PATH --target $env:AWAY_TARGET --fail-on $env:AWAY_FAIL_ON --format $env:AWAY_FORMAT
+        }
+        exit $LASTEXITCODE
