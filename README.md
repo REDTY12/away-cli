@@ -156,7 +156,3 @@ A clean scan means no supported rule found an issue in the analyzed scope.
 Measured performance and reproduction commands are in [benchmarks](docs/performance.md).
 See [contributing](CONTRIBUTING.md), [security](SECURITY.md), [changelog](CHANGELOG.md)
 and the [MIT license](LICENSE).
-
-## Migration from Untether
-
-The product is now Away, the repository/package is `away-cli`, and the binary is `away.exe`. Rename `untether.toml` to `away.toml`. Existing rule IDs, JSON schema and configuration syntax are unchanged. Historical audit records retain the old name to preserve their evidence.
