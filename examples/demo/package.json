@@ -1,0 +1,7 @@
+{
+  "name": "portability-demo",
+  "private": true,
+  "dependencies": {
+    "shared": "file:../shared"
+  }
+}

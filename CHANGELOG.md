@@ -1,0 +1,14 @@
+# Changelog
+
+## 0.1.0 — Unreleased
+
+- Scan repositories with optional configuration, ignore rules and target selection.
+- Detect personal absolute paths (P001), relative import casing mismatches (P003),
+  incompatible filenames (P007) and external local dependencies (P009).
+- Report human-readable diagnostics, versioned JSON and SARIF 2.1.0.
+- Provide configurable severity, scoped suppressions and CI exit codes.
+- Add fixtures, integration tests, schema validation, benchmark and packaging scripts.
+
+- Final audit: bounded non-following ignore loading, corrected import resolution and manifest source spans, stricter npm dependency validation, literal-vs-URL path handling, case-insensitive secret exclusions, and verified release packaging with notices.
+
+P002, P004, P005, P006, P008 and P010 are deferred. No release has been published.

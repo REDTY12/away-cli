@@ -1,0 +1,7 @@
+{
+  "dependencies": {
+    "absolute": "file:/home/alex/package",
+    "external": "file:../sibling",
+    "windows": "file:D:\\Development\\package"
+  }
+}

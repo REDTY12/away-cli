@@ -1,0 +1,35 @@
+{
+  "platform": "Windows-11-10.0.26200-SP0",
+  "python": "3.12.8",
+  "cpu": "AMD64 Family 25 Model 97 Stepping 2, AuthenticAMD",
+  "runs": 5,
+  "cache": "warm; one unmeasured scan per size",
+  "cases": [
+    {
+      "files_scanned": 1010,
+      "source_bytes": 70260,
+      "seconds": [
+        0.124701,
+        0.125403,
+        0.125721,
+        0.147561,
+        0.120215
+      ],
+      "median_seconds": 0.125403,
+      "peak_memory_bytes": 6283264
+    },
+    {
+      "files_scanned": 10100,
+      "source_bytes": 702600,
+      "seconds": [
+        1.235516,
+        1.233154,
+        1.179789,
+        1.17134,
+        1.192862
+      ],
+      "median_seconds": 1.192862,
+      "peak_memory_bytes": 13918208
+    }
+  ]
+}

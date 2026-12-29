@@ -1,0 +1,53 @@
+name: Test and build
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  native:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-2022
+            target: x86_64-pc-windows-msvc
+            binary: target/x86_64-pc-windows-msvc/release/untether.exe
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install stable Rust
+        run: rustup toolchain install stable --profile minimal --component rustfmt,clippy,rust-docs --target ${{ matrix.target }}
+      - name: Format
+        run: cargo +stable fmt --all -- --check
+      - name: Clippy
+        run: cargo +stable clippy --locked --all-targets --all-features --target ${{ matrix.target }} -- -D warnings
+      - name: Test
+        run: cargo +stable test --locked --all-features --target ${{ matrix.target }}
+      - name: Release build
+        run: cargo +stable build --release --locked --target ${{ matrix.target }}
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Install schema validator
+        run: python -m pip install -r scripts/requirements-dev.txt
+      - name: Validate reports
+        run: python scripts/validate_reports.py ${{ matrix.binary }}
+      - name: Package tested binary
+        run: python scripts/test_release.py --target ${{ matrix.target }} --binary ${{ matrix.binary }}
+      - name: Upload release candidates on manual runs
+        if: github.event_name == 'workflow_dispatch'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: untether-${{ matrix.target }}
+          path: |
+            target/release-artifacts/*.zip
+            target/release-artifacts/*.tar.gz
+            target/release-artifacts/*.sha256
+          if-no-files-found: error

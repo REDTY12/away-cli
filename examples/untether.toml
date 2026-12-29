@@ -1,0 +1,16 @@
+[scan]
+targets = ["linux", "windows", "macos"]
+exclude = ["vendor/**"]
+max_file_size = 1048576
+default_excludes = true
+
+[rules]
+P001 = "warning"
+P003 = "error"
+P007 = "error"
+P009 = "warning"
+
+# Add scoped exceptions only after reviewing a finding:
+# [[suppress]]
+# rule = "P001"
+# path = "src/platform/windows.ts"

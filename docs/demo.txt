@@ -1,0 +1,21 @@
+$ untether scan examples/demo --target all --color never
+
+P009 warning: External local dependency
+  package.json:5:15
+  Dependency resolves to an absolute path or outside the project (value redacted).
+  Fix: Use a registry dependency, a pinned Git source, or a relative path inside the workspace; scan the monorepo root when appropriate.
+
+P003 error: Import filename casing mismatch
+  src/main.ts:1:23
+  Import casing differs from src/utils.ts
+  Fix: Match the spelling and casing of every directory and filename in the import.
+
+P001 warning: Machine-specific absolute path
+  src/main.ts:2:23
+  Machine-specific absolute path literal (value redacted).
+  Fix: Resolve paths relative to the project, or accept a configurable data directory.
+
+3 files scanned; 3 potential portability issues.
+Skipped: {"unsupported": 1}
+
+Exit code: 1

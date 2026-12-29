@@ -1,0 +1,7 @@
+{
+  "packages_checked": 63,
+  "findings": [],
+  "checked_at_utc": "2026-12-28 20:35 UTC",
+  "source": "https://api.osv.dev/v1/querybatch",
+  "cargo_lock_sha256": "4f86ace3ea79da8413791b7e6cc4a7a74182112852043a04bcd03fe60e72196f"
+}

@@ -1,0 +1,10 @@
+{
+  "workspaces": ["packages/*"],
+  "dependencies": {
+    "local": "file:packages/core",
+    "registry": "^1.0.0",
+    "workspace": "workspace:*",
+    "git": "git+https://example.com/repo.git"
+  },
+  "scripts": { "example": "file:../not-a-dependency" }
+}
